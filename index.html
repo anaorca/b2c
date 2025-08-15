@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Formación Docente - Analítica Académica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos para el slider de rango */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            outline: none;
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+        }
+
+        input[type=range]:hover {
+            opacity: 1;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #0B3B8F;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #0B3B8F;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans">
+
+    <!-- Contenedor Principal de la App -->
+    <div id="app-container">
+        <!-- El contenido se generará con JavaScript -->
+    </div>
+
+    <!-- Script de la Aplicación -->
+    <script>
+        // ==================================================================================
+        // CONFIGURACIÓN PRINCIPAL - Edita los valores aquí
+        // ==================================================================================
+        const CONFIG = {
+            brand: {
+                name: "Analítica Académica",
+                claim: "Formación docente de alto impacto con un modelo de inversión flexible para su institución.",
+                primaryHex: "#0B3B8F",
+                secondaryHex: "#FBBF24",
+                logoTextFallback: "AA",
+            },
+            contact: {
+                salesEmail: "comercial@analiticaacademica.com",
+                whatsappE164: "+573134393100",
+                calendlyLink: "https://calendar.app.google/RRbnAk78jYdpLPP9A",
+            },
+            finance: {
+                currency: "COP",
+                ivaRate: 0.19,
+            },
+            catalog: {
+                licencia: {
+                    key: "licencia",
+                    title: "Licencia anual institucional (acceso total)",
+                    description: "Incluye el acceso a todos los cursos del catálogo para todos los docentes de la institución por 12 meses. Incluye actualizaciones, materiales, certificados y soporte.",
+                    priceCOP: null,
+                    bullets: [
+                        "Acceso institucional para todos los docentes",
+                        "Panel de seguimiento y reportes",
+                        "Onboarding y soporte prioritario",
+                        "Actualizaciones y nuevos contenidos",
+                    ],
+                },
+                ruta: {
+                    key: "ruta",
+                    title: "Ruta Maestra (Planificación e IA)",
+                    description: "Una selección de nuestros cursos más populares enfocados en planificación, evaluación e inteligencia artificial para la docencia.",
+                    priceCOP: 400000,
+                    bullets: [
+                        "Taxonomía de Bloom, Alineamiento Constructivo e IA",
+                        "Resultados de aprendizaje",
+                        "Educación e IA: enseñar a enseñar con IA",
+                    ],
+                },
+                cursos: [
+                    { id: "bloom", name: "Taxonomía de Bloom, Alineamiento Constructivo e IA", priceCOP: 140000, category: "planificacion" },
+                    { id: "anderson_krathwohl", name: "Taxonomía de Anderson y Krathwohl", priceCOP: 140000, category: "planificacion" },
+                    { id: "marzano", name: "Taxonomía de Marzano y Kendall", priceCOP: 220000, category: "planificacion" },
+                    { id: "resultados", name: "Resultados de Aprendizaje sin enredos", priceCOP: 220000, category: "planificacion" },
+                    { id: "registro_calificado", name: "Registro Calificado", priceCOP: 140000, category: "planificacion" },
+                    { id: "acreditacion", name: "Acreditación en Alta Calidad (CESU 01/2025)", priceCOP: 220000, category: "planificacion" },
+                    { id: "ensenar_ia", name: "Educación e IA: enseñar a enseñar con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "mapas_mentales_ia", name: "Mapas mentales con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_activo_ia", name: "Aprendizaje activo con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "evaluacion_autentica_ia", name: "Evaluación auténtica con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_experiencial_ia", name: "Aprendizaje experiencial con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "portafolios_ia", name: "Portafolios con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_situado_ia", name: "Aprendizaje situado con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "rubricas_ia", name: "Rúbricas de evaluación con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "cuestionarios_ia", name: "Cuestionarios con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_servicio_ia", name: "Aprendizaje en el servicio con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_problemas_ia", name: "Aprendizaje basado en problemas con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aprendizaje_proyectos_ia", name: "Aprendizaje basado en proyectos con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "estudio_caso_ia", name: "Estudio de caso con IA", priceCOP: 140000, category: "innovacion" },
+                    { id: "aula_invertida_ia", name: "Aula invertida con IA", priceCOP: 140000, category: "innovacion" },
+                ],
+            },
+            legal: {
+                terms: [
+                    "* Valores por persona en pesos colombianos (COP). No incluyen IVA.",
+                    "La institución solo paga por los docentes que se inscriben efectivamente.",
+                    "Vigencia de la propuesta: 30 días.",
+                    "Certificado digital incluido por curso completado.",
+                    "El pago debe realizarse en su totalidad antes del inicio.",
+                ],
+            },
+            sheetWebhookUrl: "https://script.google.com/macros/s/AKfycbxzPswcmC8bPf-Rrngk_PrwQdidOODTVZGV8jpYkZ790iekJCLoQmb_YhNiosK64UFanA/exec",
+        };
+
+        // ==================================================================================
+        // ESTADO DE LA APLICACIÓN (Variables Globales)
+        // ==================================================================================
+        let state = {
+            pack: "licencia",
+            selected: [],
+            lead: {
+                nombre: "", cargo: "", institucion: "", pais: "Colombia", email: "", telefono: "", nDocentes: "", objetivos: "",
+            },
+            coPaymentPercentage: 50,
+            formErrors: {},
+        };
+        let isJspdfLoaded = false;
+
+        // ==================================================================================
+        // UTILIDADES Y HELPERS
+        // ==================================================================================
+        const fmtCOP = (n) => n == null ? "A cotizar" : new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
+
+        function showNotification(text, type = 'success') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-600' : 'bg-red-600';
+            notification.className = `fixed bottom-5 right-5 z-50 rounded-lg shadow-lg p-4 text-white ${bgColor} flex items-center gap-3`;
+            notification.innerHTML = `<span>${text}</span><button class="text-xl font-bold">&times;</button>`;
+            
+            document.body.appendChild(notification);
+            
+            notification.querySelector('button').onclick = () => notification.remove();
+            setTimeout(() => notification.remove(), 4000);
+        }
+
+        // ==================================================================================
+        // LÓGICA DE RENDERIZADO
+        // ==================================================================================
+        const appContainer = document.getElementById('app-container');
+
+        function render() {
+            // Cálculos
+            const subtotal = (() => {
+                if (state.pack === "licencia") return 0;
+                if (state.pack === "ruta") return CONFIG.catalog.ruta.priceCOP ?? 0;
+                return state.selected.reduce((acc, id) => acc + (CONFIG.catalog.cursos.find(c => c.id === id)?.priceCOP || 0), 0);
+            })();
+            const iva = Math.round(subtotal * CONFIG.finance.ivaRate);
+            const total = subtotal + iva;
+            
+            // Generación de HTML
+            appContainer.innerHTML = `
+                ${HeaderComponent()}
+                <main>
+                    ${HeroSectionComponent()}
+                    <div id="benefits">${BenefitsSectionComponent()}</div>
+                    <div id="options">${OptionsSectionComponent()}</div>
+                    <div id="builder">${ProposalBuilderSectionComponent({ subtotal, iva, total })}</div>
+                    <div id="faq">${FaqSectionComponent()}</div>
+                </main>
+                ${FooterComponent()}
+            `;
+            
+            // Añadir Event Listeners
+            addEventListeners({ subtotal, iva, total });
+        }
+        
+        // ==================================================================================
+        // COMPONENTES HTML (Funciones que retornan strings de HTML)
+        // ==================================================================================
+        
+        function HeaderComponent() {
+            return `
+                <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-lg border-b border-slate-200">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background: ${CONFIG.brand.primaryHex};">${CONFIG.brand.logoTextFallback}</div>
+                            <span class="font-bold text-xl text-slate-800">${CONFIG.brand.name}</span>
+                        </div>
+                        <nav class="hidden md:flex items-center gap-2">
+                           <button data-scroll-to="benefits" class="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900">Beneficios</button>
+                           <button data-scroll-to="options" class="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900">Opciones</button>
+                           <button data-scroll-to="builder" class="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900">Propuesta</button>
+                           <button data-scroll-to="faq" class="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900">FAQ</button>
+                        </nav>
+                    </div>
+                </header>
+            `;
+        }
+
+        function HeroSectionComponent() {
+            return `
+                <section class="bg-slate-50">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+                        <div class="max-w-4xl mx-auto">
+                            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">${CONFIG.brand.claim}</h1>
+                            <p class="mt-6 text-lg text-slate-600">Su institución solo paga por los docentes que se inscriben. Simplemente comparta la información de los cursos y nosotros nos encargamos del resto.</p>
+                            <div class="mt-8 flex flex-wrap gap-4 justify-center">
+                                <button data-scroll-to="options" class="px-6 py-3 rounded-xl text-white font-semibold shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-0.5" style="background: ${CONFIG.brand.primaryHex};">Ver Opciones y Precios</button>
+                                <button id="hero-reunirnos" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-900 font-semibold shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-0.5">Reunirnos</button>
+                                <button id="hero-whatsapp" class="px-6 py-3 rounded-xl bg-green-500 text-white font-semibold shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-0.5">Hablar por WhatsApp</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+        
+        function BenefitsSectionComponent() {
+            const benefits = [
+                { icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`, title: "Inversión por Resultados", description: "Con nuestro modelo, su institución solo paga por los docentes que efectivamente se inscriben. No hay costos fijos ni compromisos por cupos no utilizados." },
+                { icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>`, title: "Fomenta la Innovación con IA", description: "Nuestra formación pionera en Inteligencia Artificial prepara a su equipo para liderar la transformación educativa, optimizando la planificación y creando experiencias de aprendizaje más ricas." },
+                { icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>`, title: "Aumenta el Compromiso Docente", description: "El modelo de co-pago flexible fomenta un mayor sentido de pertenencia y compromiso del docente con su propio desarrollo profesional." },
+                { icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`, title: "Fortalece Procesos de Acreditación", description: "Nuestra formación alinea las prácticas docentes con los requisitos del CNA y el Ministerio de Educación, aportando evidencias concretas para los procesos de calidad." }
+            ];
+            return `
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-slate-900">Beneficios para su Institución</h2>
+                        <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Invertir en la formación de su equipo docente es invertir en el futuro y el prestigio de su institución.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        ${benefits.map(benefit => `
+                            <div class="text-center p-6 bg-white rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <div class="flex justify-center items-center h-16 w-16 rounded-full mx-auto mb-5" style="background: linear-gradient(135deg, ${CONFIG.brand.primaryHex} 0%, ${CONFIG.brand.secondaryHex} 100%); color: white;">
+                                    ${benefit.icon}
+                                </div>
+                                <h3 class="font-semibold text-lg text-slate-800 mb-2">${benefit.title}</h3>
+                                <p class="text-sm text-slate-600">${benefit.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function OptionsSectionComponent() {
+            const cursosPlanificacion = CONFIG.catalog.cursos.filter(c => c.category === 'planificacion');
+            const cursosInnovacion = CONFIG.catalog.cursos.filter(c => c.category === 'innovacion');
+            return `
+                <section class="bg-slate-50 py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-slate-900">Catálogo de Opciones</h2>
+                            <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Elige una de nuestras opciones pre-configuradas o arma tu propio paquete de cursos individuales.</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <div>
+                                    <h3 class="font-bold text-xl text-slate-800">${CONFIG.catalog.licencia.title}</h3>
+                                    <p class="text-slate-600 mt-2 text-sm">${CONFIG.catalog.licencia.description}</p>
+                                    <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                                        ${CONFIG.catalog.licencia.bullets.map(b => `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>${b}</span></li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="mt-6 flex items-center justify-between">
+                                    <div class="text-right"><div class="text-2xl font-extrabold text-slate-900">${fmtCOP(CONFIG.catalog.licencia.priceCOP)}</div></div>
+                                    <button data-choose-pack="licencia" class="px-5 py-2.5 rounded-xl text-white font-semibold transition-transform transform hover:scale-105" style="background: ${CONFIG.brand.primaryHex};">Elegir y continuar</button>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <div>
+                                    <h3 class="font-bold text-xl text-slate-800">${CONFIG.catalog.ruta.title}</h3>
+                                    <p class="text-slate-600 mt-2 text-sm">${CONFIG.catalog.ruta.description}</p>
+                                    <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                                        ${CONFIG.catalog.ruta.bullets.map(b => `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>${b}</span></li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="mt-6 flex items-center justify-between">
+                                    <div class="text-right"><div class="text-2xl font-extrabold text-slate-900">${fmtCOP(CONFIG.catalog.ruta.priceCOP)}</div><div class="text-xs text-slate-500">* + IVA por docente</div></div>
+                                    <button data-choose-pack="ruta" class="px-5 py-2.5 rounded-xl text-white font-semibold transition-transform transform hover:scale-105" style="background: ${CONFIG.brand.primaryHex};">Elegir y continuar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                            <h3 class="font-bold text-2xl text-slate-800 mb-2">Cursos Individuales</h3>
+                            <p class="text-slate-600 mt-1 mb-8">Selecciona 1 o más cursos. Precios desde ${fmtCOP(140000)} + IVA por docente.</p>
+                            <div class="mb-8">
+                                <h4 class="font-semibold text-xl text-slate-700 mb-4 border-b pb-3">Planificación Educativa y Evaluación</h4>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    ${cursosPlanificacion.map(c => `
+                                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex items-start gap-3 hover:border-blue-400 transition-colors">
+                                            <input id="${c.id}" type="checkbox" data-course-id="${c.id}" class="w-5 h-5 mt-1 accent-blue-600 cursor-pointer flex-shrink-0" ${state.selected.includes(c.id) ? 'checked' : ''}>
+                                            <label for="${c.id}" class="cursor-pointer flex-grow">
+                                                <span class="font-semibold text-slate-800 block">${c.name}</span>
+                                                <span class="text-sm text-slate-600">${fmtCOP(c.priceCOP)} * por docente</span>
+                                            </label>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-xl text-slate-700 mb-4 border-b pb-3">Innovación Educativa con IA</h4>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    ${cursosInnovacion.map(c => `
+                                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex items-start gap-3 hover:border-blue-400 transition-colors">
+                                            <input id="${c.id}" type="checkbox" data-course-id="${c.id}" class="w-5 h-5 mt-1 accent-blue-600 cursor-pointer flex-shrink-0" ${state.selected.includes(c.id) ? 'checked' : ''}>
+                                            <label for="${c.id}" class="cursor-pointer flex-grow">
+                                                <span class="font-semibold text-slate-800 block">${c.name}</span>
+                                                <span class="text-sm text-slate-600">${fmtCOP(c.priceCOP)} * por docente</span>
+                                            </label>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="mt-8 border-t pt-6">
+                                <button id="continue-with-courses" class="px-5 py-2.5 rounded-xl text-white font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5" style="background: ${CONFIG.brand.primaryHex};" ${state.selected.length === 0 ? 'disabled' : ''}>
+                                    Continuar con ${state.selected.length} curso(s) seleccionados
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+        
+        function ProposalBuilderSectionComponent({ subtotal, iva, total }) {
+            const { lead, coPaymentPercentage, formErrors } = state;
+            
+            const numDocentes = parseInt(lead.nDocentes, 10) > 0 ? parseInt(lead.nDocentes, 10) : 0;
+            const groupSubtotal = subtotal * numDocentes;
+            const groupIva = iva * numDocentes;
+            const groupTotal = total * numDocentes;
+            
+            const packTitle = { licencia: "Licencia anual (a cotizar)", ruta: "Ruta Maestra", cursos: "Cursos individuales" };
+            
+            return `
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold text-slate-900">Finaliza tu Propuesta</h2>
+                        <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Completa tus datos para generar un resumen detallado y acceder a todas las acciones.</p>
+                    </div>
+                    <div class="grid lg:grid-cols-5 gap-8 mt-12">
+                        <div class="lg:col-span-3 space-y-8">
+                            <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                                <h3 class="font-bold text-xl mb-4 text-slate-800">Tus Datos de Contacto</h3>
+                                <form id="lead-form" class="space-y-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        ${Object.keys(lead).slice(0, 6).map(key => {
+                                            const labels = { nombre: "Nombre y apellido", cargo: "Cargo", institucion: "Institución", pais: "País", email: "Email", telefono: "Teléfono" };
+                                            const types = { nombre: "text", cargo: "text", institucion: "text", pais: "text", email: "email", telefono: "tel" };
+                                            return `
+                                                <label class="block text-sm">
+                                                    <span class="font-medium text-slate-700 mb-1 block">${labels[key]}</span>
+                                                    <input type="${types[key]}" name="${key}" value="${lead[key]}" class="w-full rounded-lg border ${formErrors[key] ? 'border-red-500' : 'border-slate-300'} px-3 py-2 focus:outline-none focus:ring-2 ${formErrors[key] ? 'focus:ring-red-500' : 'focus:ring-blue-600'} transition">
+                                                </label>
+                                            `;
+                                        }).join('')}
+                                        <label class="block text-sm">
+                                            <span class="font-medium text-slate-700 mb-1 block"># docentes a capacitar (aprox.)</span>
+                                            <input type="number" name="nDocentes" value="${lead.nDocentes}" class="w-full rounded-lg border ${formErrors.nDocentes ? 'border-red-500' : 'border-slate-300'} px-3 py-2 focus:outline-none focus:ring-2 ${formErrors.nDocentes ? 'focus:ring-red-500' : 'focus:ring-blue-600'} transition">
+                                        </label>
+                                    </div>
+                                    <label class="block text-sm">
+                                        <span class="font-medium text-slate-700 mb-1 block">Objetivos de la capacitación (breve)</span>
+                                        <textarea name="objetivos" class="w-full rounded-lg border ${formErrors.objetivos ? 'border-red-500' : 'border-slate-300'} px-3 py-2 h-20 focus:outline-none focus:ring-2 ${formErrors.objetivos ? 'focus:ring-red-500' : 'focus:ring-blue-600'} transition">${lead.objetivos}</textarea>
+                                    </label>
+                                </form>
+                            </div>
+                            <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                                <h3 class="font-bold text-xl mb-4 text-slate-800">Modelo de Co-pago (Opcional)</h3>
+                                <p class="text-sm text-slate-600 mb-4">Define qué porcentaje del costo total asumirá la institución. El resto será cubierto por cada docente.</p>
+                                <div class="space-y-2">
+                                    <label for="coPaymentSlider" class="flex justify-between items-center text-sm font-medium text-slate-700">
+                                        <span>Aporte de la Institución:</span>
+                                        <span id="co-payment-percentage-label" class="px-2 py-1 bg-blue-100 text-blue-800 rounded-md font-bold">${coPaymentPercentage}%</span>
+                                    </label>
+                                    <input id="coPaymentSlider" type="range" min="0" max="100" step="5" value="${coPaymentPercentage}" class="w-full">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 space-y-8">
+                            <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                                <h3 class="font-bold text-xl mb-4 text-slate-800">Resumen de Inversión</h3>
+                                <div id="resumen-container">
+                                    <!-- El resumen se renderiza aquí -->
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                                <h3 class="font-bold text-xl mb-4 text-slate-800">Acciones</h3>
+                                <div class="flex flex-col gap-3">
+                                    <button id="action-pdf" class="w-full px-4 py-2.5 rounded-xl bg-red-600 text-white font-semibold disabled:bg-red-400 disabled:cursor-not-allowed transition-colors shadow-md hover:shadow-lg" ${!isJspdfLoaded ? 'disabled' : ''}>${isJspdfLoaded ? 'Descargar PDF' : 'Cargando PDF...'}</button>
+                                    <button id="action-email" class="w-full px-4 py-2.5 rounded-xl bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg">Enviar por Email</button>
+                                    <button id="action-whatsapp" class="w-full px-4 py-2.5 rounded-xl bg-green-500 text-white font-semibold shadow-md hover:shadow-lg">Compartir por WhatsApp</button>
+                                    <button id="action-copy" class="w-full px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-semibold shadow-md hover:shadow-lg">Copiar Resumen</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+        
+        function renderResumen() {
+            const { pack, selected, coPaymentPercentage, lead } = state;
+            const subtotal = (() => {
+                if (pack === "licencia") return 0;
+                if (pack === "ruta") return CONFIG.catalog.ruta.priceCOP ?? 0;
+                return selected.reduce((acc, id) => acc + (CONFIG.catalog.cursos.find(c => c.id === id)?.priceCOP || 0), 0);
+            })();
+            const iva = Math.round(subtotal * CONFIG.finance.ivaRate);
+            const total = subtotal + iva;
+            const numDocentes = parseInt(lead.nDocentes, 10) > 0 ? parseInt(lead.nDocentes, 10) : 0;
+            const groupSubtotal = subtotal * numDocentes;
+            const groupIva = iva * numDocentes;
+            const groupTotal = total * numDocentes;
+            const packTitle = { licencia: "Licencia anual (a cotizar)", ruta: "Ruta Maestra", cursos: "Cursos individuales" };
+
+            const resumenContainer = document.getElementById('resumen-container');
+            if (resumenContainer) {
+                resumenContainer.innerHTML = `
+                    <p class="mb-3 text-slate-800"><b>Opción seleccionada:</b> ${packTitle[pack]}</p>
+                    ${pack === "cursos" ? (
+                        selected.length === 0 ? `<p class="text-slate-500 text-sm">No has seleccionado cursos aún.</p>` : `
+                        <ul class="text-sm text-slate-800 list-disc list-inside space-y-1 mb-4">
+                            ${selected.map(id => {
+                                const c = CONFIG.catalog.cursos.find(x => x.id === id);
+                                return `<li>${c.name} – ${fmtCOP(c.priceCOP)} <span class="text-slate-500">* por docente</span></li>`;
+                            }).join('')}
+                        </ul>`
+                    ) : ''}
+                    ${pack !== "licencia" ? `
+                        <div class="pt-3 border-t border-slate-200 text-sm space-y-1">
+                            <div class="flex justify-between"><span>Subtotal por persona</span><span>${fmtCOP(subtotal)} <span class="text-slate-500">*</span></span></div>
+                            <div class="flex justify-between"><span>IVA (${CONFIG.finance.ivaRate * 100}%)</span><span>${fmtCOP(iva)}</span></div>
+                            <div class="flex justify-between font-bold text-base text-slate-900 mt-2"><span>Total por persona</span><span>${fmtCOP(total)}</span></div>
+                            ${numDocentes > 0 ? `
+                                <div class="mt-4 pt-4 border-t border-dashed">
+                                    <p class="font-semibold text-slate-800 mb-2">Inversión Total para ${numDocentes} docente(s):</p>
+                                    <div class="flex justify-between"><span>Subtotal Grupo</span><span>${fmtCOP(groupSubtotal)}</span></div>
+                                    <div class="flex justify-between"><span>IVA Grupo</span><span>${fmtCOP(groupIva)}</span></div>
+                                    <div class="flex justify-between font-bold text-base text-slate-900 mt-2"><span>Total Grupo</span><span>${fmtCOP(groupTotal)}</span></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : `<p class="text-slate-600 text-sm mt-2">El valor se define según el alcance y tamaño de la institución.</p>`}
+                    ${pack !== "licencia" && coPaymentPercentage > 0 && numDocentes > 0 ? `
+                        <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm">
+                            <h4 class="font-bold text-blue-800 mb-2">Modelo Co-pago Activado (sobre el total del grupo)</h4>
+                            <div class="flex justify-between"><span>Aporte Institución (${coPaymentPercentage}%)</span><span class="font-semibold">${fmtCOP(groupTotal * (coPaymentPercentage / 100))}</span></div>
+                            <div class="flex justify-between"><span>Aporte Docentes (${100 - coPaymentPercentage}%)</span><span class="font-semibold">${fmtCOP(groupTotal * (1 - coPaymentPercentage / 100))}</span></div>
+                        </div>
+                    ` : ''}
+                `;
+            }
+        }
+
+        function FaqSectionComponent() {
+            const faqs = [
+                { q: "¿Cómo funciona la facturación?", a: "Es simple: su institución solo paga por los cupos de los docentes que efectivamente se inscriban. No hay riesgo ni compromiso por cupos no utilizados." },
+                { q: "¿Qué deben hacer los docentes para pagar su parte?", a: "Nada complicado. Una vez la institución aprueba la propuesta, nosotros nos encargamos de todo. Contactamos a los docentes, les ofrecemos múltiples métodos de pago (tarjeta, PSE, etc.) y gestionamos la inscripción de inicio a fin." },
+                { q: "¿El porcentaje de co-pago es fijo?", a: "No. El modelo es 100% flexible. Usted puede ajustar el porcentaje de aporte de la institución (de 0% a 100%) según sus políticas y presupuesto." },
+                { q: "¿Los cursos son 100% asincrónicos?", a: "Sí. Son autogestionados, con materiales descargables y certificación. Los docentes pueden avanzar a su propio ritmo." },
+                { q: "¿Incluyen certificado?", a: "Sí, por cada curso completado emitimos un certificado digital a nombre del docente, validando las horas de formación." },
+                { q: "¿Cómo se reporta el avance institucional?", a: "Ofrecemos un panel de seguimiento y reportes para instituciones (incluido en la licencia anual) para monitorear el progreso." },
+            ];
+            return `
+                <section class="bg-slate-50 py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-slate-900">Preguntas Frecuentes</h2>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${faqs.map(({ q, a }) => `
+                                <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
+                                    <p class="font-semibold text-slate-800">${q}</p>
+                                    <p class="text-slate-600 mt-2 text-sm">${a}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function FooterComponent() {
+            return `
+                <footer class="py-10 text-center text-sm text-slate-500 border-t border-slate-200 bg-slate-100">
+                    © ${new Date().getFullYear()} ${CONFIG.brand.name}. Todos los derechos reservados.
+                </footer>
+            `;
+        }
+
+        // ==================================================================================
+        // MANEJO DE EVENTOS
+        // ==================================================================================
+        function addEventListeners({ subtotal, iva, total }) {
+            // Scroll suave
+            document.querySelectorAll('[data-scroll-to]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const sectionId = button.getAttribute('data-scroll-to');
+                    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            // Botones del Hero
+            document.getElementById('hero-reunirnos').addEventListener('click', () => window.open(CONFIG.contact.calendlyLink, "_blank"));
+            document.getElementById('hero-whatsapp').addEventListener('click', () => window.open(`https://wa.me/${CONFIG.contact.whatsappE164.replace(/\+/g, "")}`, "_blank"));
+
+            // Elegir Paquetes
+            document.querySelectorAll('[data-choose-pack]').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    state.pack = e.currentTarget.getAttribute('data-choose-pack');
+                    document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    render();
+                });
+            });
+            
+            // Seleccionar Cursos
+            document.querySelectorAll('[data-course-id]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const courseId = e.currentTarget.getAttribute('data-course-id');
+                    if (e.currentTarget.checked) {
+                        state.selected.push(courseId);
+                    } else {
+                        state.selected = state.selected.filter(id => id !== courseId);
+                    }
+                    state.pack = 'cursos';
+                    render();
+                });
+            });
+
+            // Botón Continuar con Cursos
+            const continueBtn = document.getElementById('continue-with-courses');
+            if (continueBtn) {
+                continueBtn.addEventListener('click', () => {
+                    state.pack = 'cursos';
+                    document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    render();
+                });
+            }
+            
+            // Formulario
+            const leadForm = document.getElementById('lead-form');
+            if (leadForm) {
+                leadForm.addEventListener('input', (e) => {
+                    if (e.target.name) {
+                        state.lead[e.target.name] = e.target.value;
+                        if (e.target.name === 'nDocentes') {
+                            renderResumen();
+                        }
+                    }
+                });
+            }
+            
+            // Slider de Co-pago
+            const coPaymentSlider = document.getElementById('coPaymentSlider');
+            if (coPaymentSlider) {
+                coPaymentSlider.addEventListener('input', (e) => {
+                    state.coPaymentPercentage = Number(e.target.value);
+                    document.getElementById('co-payment-percentage-label').textContent = `${state.coPaymentPercentage}%`;
+                    renderResumen();
+                });
+            }
+            
+            // Botones de Acción
+            document.getElementById('action-pdf').addEventListener('click', () => handleAction('generarPDF'));
+            document.getElementById('action-email').addEventListener('click', () => handleAction('enviarEmail'));
+            document.getElementById('action-whatsapp').addEventListener('click', () => handleAction('abrirWhatsApp'));
+            document.getElementById('action-copy').addEventListener('click', () => handleAction('copiarResumen'));
+        }
+
+        // ==================================================================================
+        // LÓGICA DE ACCIONES
+        // ==================================================================================
+        
+        function validateForm() {
+            const errors = {};
+            let isValid = true;
+            Object.keys(state.lead).forEach(key => {
+                if (!state.lead[key]) {
+                    errors[key] = true;
+                    isValid = false;
+                }
+            });
+            state.formErrors = errors;
+            return isValid;
+        }
+
+        function buildProposalText() {
+            const { lead, pack, selected, coPaymentPercentage } = state;
+            const subtotal = (() => {
+                if (pack === "licencia") return 0;
+                if (pack === "ruta") return CONFIG.catalog.ruta.priceCOP ?? 0;
+                return selected.reduce((acc, id) => acc + (CONFIG.catalog.cursos.find(c => c.id === id)?.priceCOP || 0), 0);
+            })();
+            const iva = Math.round(subtotal * CONFIG.finance.ivaRate);
+            const total = subtotal + iva;
+            
+            const L = [];
+            L.push(`${CONFIG.brand.name} – Propuesta B2B`);
+            L.push("--------------------------------------");
+            L.push(`Contacto: ${lead.nombre || "(sin nombre)"} – ${lead.cargo || "(sin cargo)"}`);
+            L.push(`Institución: ${lead.institucion || "(sin institución)"} – País: ${lead.pais || "(sin país)"}`);
+            L.push(`Email: ${lead.email || "(sin email)"} – Tel.: ${lead.telefono || "(sin teléfono)"}`);
+            if (lead.nDocentes) L.push(`# Docentes (aprox.): ${lead.nDocentes}`);
+            if (lead.objetivos) L.push(`Objetivos: ${lead.objetivos}`);
+            L.push("--------------------------------------");
+
+            if (pack === "licencia") {
+                L.push(`Opción: ${CONFIG.catalog.licencia.title}`);
+                L.push(`Valor: A cotizar * + IVA`);
+            } else if (pack === "ruta") {
+                L.push(`Opción: ${CONFIG.catalog.ruta.title}`);
+                L.push(`Valor Total por docente: ${fmtCOP(total)} (IVA incluido)`);
+            } else {
+                L.push(`Opción: Cursos individuales`);
+                if (selected.length === 0) {
+                    L.push("(No hay cursos seleccionados)");
+                } else {
+                    L.push("Cursos seleccionados:");
+                    selected.forEach(id => {
+                        const c = CONFIG.catalog.cursos.find(x => x.id === id);
+                        L.push(`• ${c.name} – ${fmtCOP(c.priceCOP)} * por docente`);
+                    });
+                    L.push("");
+                    L.push(`Subtotal por docente: ${fmtCOP(subtotal)} *`);
+                    L.push(`IVA (${CONFIG.finance.ivaRate * 100}%): ${fmtCOP(iva)}`);
+                    L.push(`Valor Total por docente: ${fmtCOP(total)}`);
+                }
+            }
+
+            if (pack !== "licencia" && coPaymentPercentage > 0) {
+                L.push("--------------------------------------");
+                L.push(`MODELO DE CO-PAGO (${coPaymentPercentage}/${100-coPaymentPercentage}) ACTIVADO`);
+                L.push("Inversión compartida por persona:");
+                L.push(`- Aporte Institución (${coPaymentPercentage}%): ${fmtCOP(total * (coPaymentPercentage / 100))}`);
+                L.push(`- Aporte Docente (${100 - coPaymentPercentage}%): ${fmtCOP(total * (1 - coPaymentPercentage / 100))}`);
+            }
+
+            L.push("--------------------------------------");
+            L.push("Términos:");
+            CONFIG.legal.terms.forEach(t => L.push(`- ${t}`));
+            L.push("");
+            L.push(`Atención comercial: ${CONFIG.contact.salesEmail} | WhatsApp ${CONFIG.contact.whatsappE164}`);
+            return L.join("\n");
+        }
+
+        async function saveLead() {
+            if (!CONFIG.sheetWebhookUrl) {
+                console.warn("Webhook no configurado. El lead no se guardará.");
+                showNotification("Conexión con Google Sheets no configurada.", "error");
+                return;
+            }
+            const { lead, pack, selected, coPaymentPercentage } = state;
+            const subtotal = (() => {
+                if (pack === "licencia") return 0;
+                if (pack === "ruta") return CONFIG.catalog.ruta.priceCOP ?? 0;
+                return selected.reduce((acc, id) => acc + (CONFIG.catalog.cursos.find(c => c.id === id)?.priceCOP || 0), 0);
+            })();
+            const iva = Math.round(subtotal * CONFIG.finance.ivaRate);
+            const total = subtotal + iva;
+
+            const leadPayload = { 
+                timestamp: new Date().toISOString(), pack, selected: selected.join(', '), 
+                subtotal, iva, total, coPaymentPercentage, ...lead 
+            };
+            try {
+                await fetch(CONFIG.sheetWebhookUrl, {
+                    method: "POST", body: JSON.stringify(leadPayload), mode: "no-cors",
+                });
+                showNotification('Propuesta registrada en Google Sheets.');
+            } catch (e) {
+                console.error("Error al guardar el lead en Sheets:", e);
+                showNotification('No se pudo registrar la propuesta.', 'error');
+            }
+        }
+
+        async function handleAction(action) {
+            if (!validateForm()) {
+                showNotification('Por favor, completa todos los campos del formulario.', 'error');
+                document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                render();
+                return;
+            }
+            
+            await saveLead();
+
+            switch (action) {
+                case 'copiarResumen':
+                    navigator.clipboard.writeText(buildProposalText()).then(() => showNotification('Resumen copiado.'), () => showNotification('No se pudo copiar.', 'error'));
+                    break;
+                case 'enviarEmail':
+                    const subject = encodeURIComponent(`Solicitud de propuesta – ${CONFIG.brand.name}`);
+                    const body = encodeURIComponent(buildProposalText());
+                    window.location.href = `mailto:${CONFIG.contact.salesEmail}?subject=${subject}&body=${body}`;
+                    break;
+                case 'abrirWhatsApp':
+                    const text = encodeURIComponent(`Hola, soy ${state.lead.nombre || "(sin nombre)"} de ${state.lead.institucion || "(sin institución)"}.\n\nMe interesa la siguiente propuesta:\n\n${buildProposalText()}`);
+                    window.open(`https://wa.me/${CONFIG.contact.whatsappE164.replace(/\+/g, "")}?text=${text}`, "_blank");
+                    break;
+                case 'generarPDF':
+                    if (!isJspdfLoaded) {
+                        showNotification('La librería PDF aún no está lista. Intente de nuevo.', 'error');
+                        return;
+                    }
+                    generatePDF();
+                    break;
+            }
+        }
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: "pt", format: "a4" });
+            const M = 56;
+            let y = 72;
+
+            doc.setFillColor(CONFIG.brand.primaryHex);
+            doc.rect(0, 0, doc.internal.pageSize.getWidth(), 140, "F");
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(24);
+            doc.text("Propuesta Comercial", M, 70);
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "normal");
+            doc.text(CONFIG.brand.name, M, 95);
+
+            y = 180;
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "bold").setFontSize(12);
+            doc.text("Preparado para:", M, y);
+            doc.setFont("helvetica", "normal").setFontSize(11);
+            y += 20;
+            doc.text(`${state.lead.nombre || "(Sin nombre)"}, ${state.lead.cargo || "(Sin cargo)"}`, M, y);
+            y += 15;
+            doc.text(`${state.lead.institucion || "(Sin institución)"}`, M, y);
+            y += 15;
+            doc.text(`Email: ${state.lead.email || "(Sin email)"}`, M, y);
+
+            y += 50;
+            doc.setFont("helvetica", "bold").setFontSize(16);
+            doc.text("Resumen de la Propuesta", M, y);
+            y += 25;
+            doc.setFont("helvetica", "normal").setFontSize(11);
+            const lines = doc.splitTextToSize(buildProposalText(), doc.internal.pageSize.getWidth() - M * 2);
+            lines.forEach((ln) => {
+                if (y > 780) { doc.addPage(); y = M; }
+                doc.text(ln, M, y);
+                y += ln ? 14 : 7;
+            });
+
+            doc.save(`Propuesta-${CONFIG.brand.name.replace(/\s/g, '_')}.pdf`);
+            showNotification('PDF generado con éxito.');
+        }
+
+        // ==================================================================================
+        // INICIALIZACIÓN
+        // ==================================================================================
+        function init() {
+            // Carga dinámica de jsPDF
+            const script = document.createElement('script');
+            script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+            script.async = true;
+            script.onload = () => {
+                isJspdfLoaded = true;
+                const pdfButton = document.getElementById('action-pdf');
+                if(pdfButton) {
+                    pdfButton.disabled = false;
+                    pdfButton.textContent = 'Descargar PDF';
+                }
+            };
+            document.body.appendChild(script);
+
+            // Renderizado inicial
+            render();
+        }
+
+        // Ejecutar la aplicación
+        init();
+
+    </script>
+</body>
+</html>
